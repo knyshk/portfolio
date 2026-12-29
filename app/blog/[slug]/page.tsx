@@ -5,71 +5,47 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { notFound } from "next/navigation";
 import { getSingleBlog } from "@/util/mdx_clean";
 
-
 export const metadata: Metadata = {
   title: "Blog | Kanishk Jain",
-  description: "Reading a blog...",
+  description: "Notes on AI engineering and software development.",
 };
 
 type PageParams = Promise<{ slug: string }>;
 
 export default async function SingleBlogPage({ params }: { params: PageParams }) {
-  // `params` may be a Promise in some Next versions; await to unwrap it safely
-  const resolvedParams = await params;
-  const slug = resolvedParams?.slug;
-
-  if (!slug) {
-    notFound();
-  }
+  const { slug } = await params;
+  if (!slug) notFound();
 
   let content: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let frontmatter: Record<string, any> = {};
+  let frontmatter: Record<string, unknown> = {};
   try {
-    const res = await getSingleBlog(slug);
-    content = res.content;
-    frontmatter = res.data || {};
+    const post = await getSingleBlog(slug);
+    content = post.content;
+    frontmatter = post.data || {};
   } catch {
     notFound();
   }
 
+  const title = typeof frontmatter.title === "string" ? frontmatter.title : slug;
+  const date = typeof frontmatter.date === "string" ? frontmatter.date : undefined;
+  const image = typeof frontmatter.image === "string" ? frontmatter.image : undefined;
+
   return (
-    <Container className="min-h-screen px-8 pt-24 md:p-20 md:pb-10 font-custom2 tracking-tight">
-      <div
-        className="absolute right-0 top-0 h-full w-6 border-x border-x-(--pattern-fg)
-          bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)]
-          bg-size-[10px_10px] bg-fixed opacity-90 dark:opacity-15"
-      />
-
-      {/* LEFT BORDER */}
-      <div
-        className="absolute left-0 top-0 h-full w-6 border-x border-x-(--pattern-fg)
-          bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)]
-          bg-size-[10px_10px] bg-fixed opacity-90 dark:opacity-15"
-      />
-      <h1 className="text-neutral-900 dark:text-neutral-50 text-4xl font-custom font-bold  md:text-5xl">
-        {frontmatter.title ?? slug}
-      </h1>
-
-      {frontmatter.date ? (
-        <p className="text-sm text-neutral-600 dark:text-neutral-400 text-right mt-2">{frontmatter.date}</p>
-      ) : null}
-
-      {frontmatter.image ? (
-        <div className="my-6 mx-auto max-w-3xl" >
-          <Image
-            src={frontmatter.image.startsWith("/public") ? frontmatter.image.replace("/public", "") : frontmatter.image}
-            alt={frontmatter.title ?? ""}
-            width={1200}
-            height={600}
-            className="w-full h-auto rounded-xl object-cover shadow-xl"
-          />
+    <Container className="relative mx-auto min-h-screen px-5 pt-24 font-custom2 tracking-tight sm:px-8 md:px-10 md:pt-28 md:pb-10">
+      <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-full w-3 border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] bg-fixed opacity-60 dark:opacity-10 sm:w-6" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-full w-3 border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] bg-fixed opacity-60 dark:opacity-10 sm:w-6" />
+      <article className="relative mx-auto max-w-3xl">
+        <h1 className="break-words font-custom text-3xl font-bold text-neutral-900 sm:text-4xl md:text-5xl dark:text-neutral-50">{title}</h1>
+        {date && <p className="mt-3 text-left text-xs uppercase tracking-widest text-neutral-500 sm:text-right">{date}</p>}
+        {image && (
+          <div className="mx-auto my-6 max-w-3xl overflow-hidden rounded-xl">
+            <Image src={image.startsWith("/public") ? image.replace("/public", "") : image} alt={title} width={1200} height={600} className="h-auto w-full object-cover" />
+          </div>
+        )}
+        <div className="prose mx-auto max-w-none break-words font-custom2 tracking-normal dark:prose-invert">
+          <MDXRemote source={content} />
         </div>
-      ) : null}
-
-      <div className="prose tracking-normal font-custom2 mx-auto">
-        <MDXRemote source={content} />
-      </div>
+      </article>
     </Container>
   );
 }
