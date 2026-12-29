@@ -33,12 +33,6 @@ pnpm build
 pnpm start
 ```
 
-## Blog
-
-Blog posts are MDX files in `data/`. Add a new `.mdx` file with frontmatter fields `slug`, `title`, `description`, `date`, `image` and optional `tags`. The blog index reads the MDX files at runtime.
-
-The previous Express service in `server/` is retained as a separate legacy API for existing blog/contact data. The migrated Next.js frontend currently uses the reference ZIP's MDX blog implementation and does not depend on that API for displaying posts.
-
 ## Deployment
 
 The frontend is configured for Netlify with the Next.js runtime plugin. Connect this repository to Netlify, use the `main` branch, and let Netlify detect the Next.js app. Build command: `pnpm build`.
