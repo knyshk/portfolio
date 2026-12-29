@@ -1,7 +1,7 @@
 "use client";
 import Container from "@/components/containers";
 import Projects from "@/components/projects";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, FileText } from "lucide-react";
 import Timeline from "@/components/timeline";
 import GithubGraph from "@/components/githubgraph";
 import Skills from "@/components/skills";
@@ -9,7 +9,7 @@ import GetInTouch from "@/components/get-in-touch";
 import Link from "next/link";
 
 export default function Home(){
- const socials=[{name:"GitHub",icon:Github,url:"https://github.com/knyshk"},{name:"LinkedIn",icon:Linkedin,url:"https://linkedin.com/in/kanishk-jain-ai"},{name:"Email",icon:Mail,url:"mailto:kanishk.jain0510@gmail.com"}];
+ const socials=[{name:"GitHub",icon:Github,url:"https://github.com/knyshk"},{name:"LinkedIn",icon:Linkedin,url:"https://linkedin.com/in/kanishk-jain-ai"},{name:"Email",icon:Mail,url:"mailto:kanishk.jain0510@gmail.com"},{name:"Resume",icon:FileText,url:"/Kanishk_Jain_Resume.pdf"}];
  return <div className="relative flex min-h-screen justify-center overflow-hidden font-sans"><Container className="min-h-screen px-8 pt-24 md:px-20 md:pt-28 md:pb-10 mx-auto">
   <div className="absolute right-0 top-0 h-full w-6 border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] bg-fixed opacity-80 dark:opacity-12"/>
   <div className="absolute left-0 top-0 h-full w-6 border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] bg-fixed opacity-80 dark:opacity-12"/>
