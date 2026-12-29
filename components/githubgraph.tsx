@@ -1,3 +1,13 @@
 "use client";
-import {GitHubCalendar} from "react-github-calendar";
-export default function GithubGraph(){return <section className="mt-8"><div className="mb-3 border-t border-[var(--pattern-fg)]"/><h2 className="py-2 font-custom text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50"><span className="link--elara">Proof of work</span></h2><div className="mb-4 border-t border-[var(--pattern-fg)]"/><p className="mb-5 inline-block border border-dashed border-neutral-300 bg-neutral-100 px-3 py-2 text-sm text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300">A snapshot of my public GitHub activity.</p><div className="flex w-full justify-center overflow-x-auto"><GitHubCalendar username="knyshk" colorScheme="light" blockSize={8} blockMargin={3} fontSize={12}/></div></section>}
+
+import { GitHubCalendar } from "react-github-calendar";
+
+export default function GithubGraph() {
+  return (
+    <div className="w-full overflow-x-auto rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-800 dark:bg-neutral-950 sm:p-4">
+      <div className="flex min-w-max justify-center">
+        <GitHubCalendar username="knyshk" colorScheme="light" blockSize={8} blockMargin={3} fontSize={11} />
+      </div>
+    </div>
+  );
+}
