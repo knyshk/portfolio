@@ -124,6 +124,24 @@ export default function Home() {
         </section>
 
         <section className="mt-8">
+          <SectionHeading>Selected writing</SectionHeading>
+          <p className="mb-4 text-sm leading-6 text-neutral-600 dark:text-neutral-400">Build notes and technical explorations from projects I am working on.</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Link href="/blog/agora-multi-agent-systems" className="group rounded-xl border border-neutral-200 p-4 transition hover:border-neutral-400 hover:bg-white dark:border-neutral-800 dark:hover:border-neutral-700 dark:hover:bg-neutral-900/40">
+              <p className="text-[10px] uppercase tracking-[0.16em] text-neutral-400">Multi-agent systems · 29 Dec 2026</p>
+              <h3 className="mt-2 font-custom text-xl font-bold text-neutral-900 group-hover:text-neutral-600 dark:text-neutral-100 dark:group-hover:text-neutral-300">Designing a Collaborative Multi-Agent Workflow</h3>
+              <p className="mt-2 text-xs leading-5 text-neutral-600 dark:text-neutral-400">Architecture notes from building AGORA with dependency-aware task graphs, agent routing and human approval.</p>
+            </Link>
+            <Link href="/blog/newscope-rag-news-analysis" className="group rounded-xl border border-neutral-200 p-4 transition hover:border-neutral-400 hover:bg-white dark:border-neutral-800 dark:hover:border-neutral-700 dark:hover:bg-neutral-900/40">
+              <p className="text-[10px] uppercase tracking-[0.16em] text-neutral-400">RAG · 29 Dec 2026</p>
+              <h3 className="mt-2 font-custom text-xl font-bold text-neutral-900 group-hover:text-neutral-600 dark:text-neutral-100 dark:group-hover:text-neutral-300">Building a News Analysis Pipeline with RAG</h3>
+              <p className="mt-2 text-xs leading-5 text-neutral-600 dark:text-neutral-400">How Newscope combines RSS ingestion, vector retrieval and agent-assisted analysis.</p>
+            </Link>
+          </div>
+          <Link href="/blog" className="mt-4 inline-flex items-center text-sm text-neutral-600 underline underline-offset-4 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white">Explore all writing</Link>
+        </section>
+
+        <section className="mt-8">
           <SectionHeading>Open source activity</SectionHeading>
           <p className="mb-4 text-sm text-neutral-600 dark:text-neutral-400">A snapshot of public contributions. Project quality and shipped work remain the primary evidence of engineering ability.</p>
           <GithubGraph />
