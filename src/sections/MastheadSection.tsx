@@ -1,66 +1,47 @@
 import { motion } from 'framer-motion';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import portrait1 from '../assets/portrait1.png';
 
 export default function MastheadSection() {
   return (
-    <div className="mb-12">
-      <div className="flex flex-col md:flex-row justify-between items-end gap-4 mb-4">
-        <div className="font-mono text-[10px] md:text-xs font-black uppercase tracking-widest">
-          Portfolio Archive • Vol. 2026
-        </div>
-        <div className="font-serif italic font-bold text-sm md:text-base">
-          {new Date().toLocaleDateString('en-US', {
-            weekday: 'long',
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-          })}
-        </div>
-        <div className="font-mono text-[10px] md:text-xs font-black uppercase tracking-widest">
-          Rajasthan, India
-        </div>
+    <header className="mb-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+        <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-[#77736b]">
+          Portfolio · 2026 edition
+        </p>
+        <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-[#77736b]">
+          Alwar, Rajasthan, India
+        </p>
       </div>
-
       <div className="newspaper-divider !my-0" />
-
-      <div className="py-8 flex flex-col md:flex-row items-center md:items-center justify-between gap-8">
-        <div className="flex-1 text-center md:text-left w-full">
-          <motion.h1
-            initial={{ x: -50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            className="font-serif font-black text-6xl sm:text-7xl md:text-9xl lg:text-[10rem] leading-[0.8] uppercase tracking-tighter mb-4"
-          >
-            Kanishk<br />
-            <span className="outline-text">Jain</span>
+      <div className="py-7 flex flex-col sm:flex-row items-center sm:items-center justify-between gap-7">
+        <div className="w-full flex-1 text-center sm:text-left">
+          <motion.h1 initial={{ x: -24, opacity: 0 }} animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: .55 }}
+            className="font-serif font-normal text-6xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[.83] tracking-[-.055em]">
+            Kanishk <span className="italic text-[#8a8173]">Jain</span>
           </motion.h1>
-        </div>
-
-        <div className="relative group flex justify-center">
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="transition-all duration-500 max-lg:grayscale-0 lg:grayscale lg:hover:grayscale-0 hover:scale-105"
-          >
-            <img
-              src={portrait1}
-              alt="Kanishk Jain"
-              className="w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-96 lg:h-96 object-cover"
-            />
-          </motion.div>
-          <div className="absolute -bottom-2 md:-bottom-4 -left-2 md:-left-4 bg-paper-ink text-paper-bg px-2 md:px-3 py-1 neo-border border-paper-bg font-mono text-[10px] md:text-xs uppercase font-black -rotate-6">
-            EST. 2004
+          <p className="mt-5 font-sans text-sm md:text-base tracking-wide text-[#605d56]">
+            Computer Science & Artificial Intelligence · Full Stack Development
+          </p>
+          <div className="flex items-center justify-center sm:justify-start gap-4 mt-5 text-[#706c63]">
+            <a aria-label="GitHub" href="https://github.com/knyshk" target="_blank" rel="noreferrer" className="hover:text-paper-ink transition-colors"><Github size={18} /></a>
+            <a aria-label="LinkedIn" href="https://linkedin.com/in/kanishk-jain-ai" target="_blank" rel="noreferrer" className="hover:text-paper-ink transition-colors"><Linkedin size={18} /></a>
+            <a aria-label="Email" href="mailto:kanishk.jain0510@gmail.com" className="hover:text-paper-ink transition-colors"><Mail size={18} /></a>
           </div>
         </div>
+        <motion.div initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: .12, duration: .5 }} className="relative shrink-0">
+          <img src={portrait1} alt="Kanishk Jain" className="w-32 h-32 sm:w-36 sm:h-36 md:w-44 md:h-44 object-cover rounded-full grayscale-[18%]" />
+          <span className="absolute -bottom-1 -right-1 bg-paper-bg border border-[#dedbd4] rounded-full px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#77736b]">CS + AI</span>
+        </motion.div>
       </div>
-
-      <div className="w-full flex items-center gap-4 mb-4">
-        <div className="flex-1 h-[2px] bg-paper-ink" />
-        <p className="font-serif italic font-bold text-lg md:text-2xl uppercase tracking-[0.2em] text-center">Computer Science & AI Enthusiast</p>
-        <div className="flex-1 h-[2px] bg-paper-ink" />
+      <div className="flex items-center gap-3 mb-3">
+        <div className="h-px flex-1 bg-[#c9c5bb]" />
+        <p className="font-serif italic text-base sm:text-lg text-center text-[#5c584f]">Building intelligent systems, from model to product.</p>
+        <div className="h-px flex-1 bg-[#c9c5bb]" />
       </div>
-
       <div className="newspaper-divider !my-0" />
-    </div>
+    </header>
   );
 }

@@ -13,61 +13,42 @@ export interface Skills {
   concepts: string[];
 }
 
-export const NAV_ITEMS = ['About', 'Skills', 'Projects', 'Experience', 'Contact'];
+export const NAV_ITEMS = ['About', 'Skills', 'Projects', 'Experience', 'Education', 'Blog', 'Contact'];
 
 export const PROJECTS: Project[] = [
   {
-    name: 'Newscope — Personal News Analyst',
-    desc: 'Built a news analysis system combining RSS feed scraping, vector database storage, and AI-based Q&A using RAG and LangChain agents.',
-    tech: ['Python', 'LangChain', 'RAG', 'Generative AI', 'LLMs', 'Streamlit', 'ChromaDB'],
-    link: 'https://github.com/knyshk/newscope',
+    name: 'AGORA — Multi-Agent Orchestration',
+    desc: 'A collaborative multi-agent workspace that decomposes requests into dependency-aware task graphs, coordinates specialist agents, and adds measured trust through reputation-based routing, source-aware conflict resolution, human approval, execution replay, MCP integration, and hash-chained audit logs.',
+    tech: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Redis', 'WebSockets', 'MCP', 'Docker'],
+    link: 'https://github.com/knyshk/AGORA',
     color: 'bg-neo-yellow'
   },
   {
-  "name": "SVD Based Image Steganography",
-  "desc": "Built a deterministic steganography system that hides UTF 8 text in the blue channel using SVD, embedding data in selected singular values with NumPy based non blind extraction.",
-  "tech": [
-    "Python",
-    "NumPy",
-    "Linear Algebra",
-    "Singular Value Decomposition",
-    "Pillow",
-    "Matplotlib",
-    "Image Processing",
-    "Cryptography Concepts"
-  ],
-  "link": "https://github.com/knyshk/SVD-Based-Image-Steganography",
-  "color": "bg-neo-blue"
-},
+    name: 'Newscope — RAG News Analysis',
+    desc: 'An end-to-end news intelligence platform that ingests 10+ RSS feeds, indexes 500+ articles in ChromaDB, and answers questions with LangChain agents in under 3 seconds. GPT and Gemini are interchangeable backends.',
+    tech: ['Python', 'LangChain', 'RAG', 'ChromaDB', 'OpenAI', 'Gemini', 'Streamlit'],
+    link: 'https://github.com/knyshk/newscope',
+    color: 'bg-neo-blue'
+  },
   {
-    name: 'Hostel Cleanliness Management System',
-    desc: 'Designed a web-based system for managing hostel cleanliness operations with live slot booking and task tracking.',
-    tech: ['HTML', 'Tailwind CSS', 'NodeJS', 'SQL', 'JavaScript'],
-    link: 'https://github.com/knyshk/College-Cleanliness-Management',
+    name: 'Vision — Real-Time Scene Explainer',
+    desc: 'An accessibility assistant combining YOLOv8 object detection, CLAHE-enhanced EasyOCR text recognition, and Gemini 2.0 Flash narration. Includes pinhole-model distance estimation and a hands-free voice command interface.',
+    tech: ['Python', 'Flask', 'YOLOv8', 'EasyOCR', 'Gemini API', 'CUDA'],
+    link: 'https://github.com/knyshk?tab=repositories',
     color: 'bg-neo-pink'
   },
   {
-  "name": "Driver Drowsiness Detection System",
-  "desc": "Built a real time deep learning system that detects driver fatigue using CNN based eye and mouth analysis with facial landmarks and an integrated alert system.",
-  "tech": [
-    "Python",
-    "TensorFlow",
-    "Keras",
-    "OpenCV",
-    "MediaPipe",
-    "Scikit Learn",
-    "Matplotlib",
-    "Deep Learning",
-    "Computer Vision"
-  ],
-  "link": "https://github.com/knyshk/Driver-Drowsiness-Detection-System",
-  "color": "bg-neo-yellow"
-}
+    name: 'SVD-Based Image Steganography',
+    desc: 'A deterministic system that embeds UTF-8 text in an image blue channel by modifying selected singular values, with structured non-blind extraction. Tested for zero perceptible image degradation.',
+    tech: ['Python', 'NumPy', 'SVD', 'Pillow', 'Matplotlib'],
+    link: 'https://github.com/knyshk/SVD-Based-Image-Steganography',
+    color: 'bg-neo-green'
+  }
 ];
 
 export const SKILLS: Skills = {
-  languages: ['Python', 'C/C++', 'JavaScript', 'SQL', 'MongoDB', 'Kotlin'],
-  frameworks: ['NodeJS', 'ReactJS', 'ExpressJS', 'Tailwind CSS', 'TensorFlow', 'Keras', 'LangChain', 'Streamlit'],
-  tools: ['Git', 'GitHub', 'VS Code', 'Jupyter', 'ChromaDB', 'Wireshark', 'Ubuntu CLI'],
-  concepts: ['DSA', 'Machine Learning', 'Computer Networks', 'Deep Learning', 'Generative AI', 'LLMs']
+  languages: ['Python', 'R', 'JavaScript', 'TypeScript', 'C/C++', 'SQL', 'Kotlin'],
+  frameworks: ['TensorFlow', 'PyTorch', 'Keras', 'Scikit-learn', 'OpenCV', 'MediaPipe', 'LangChain', 'LangGraph', 'Streamlit', 'Flask', 'FastAPI', 'Django', 'React', 'Node.js', 'Express', 'Tailwind CSS'],
+  tools: ['PostgreSQL', 'MongoDB', 'Redis', 'Supabase', 'ChromaDB', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Jupyter', 'Google Colab', 'n8n', 'CUDA', 'Docker', 'Git', 'GitHub', 'Linux', 'AWS EC2', 'S3', 'Lambda', 'VPC'],
+  concepts: ['Multi-Agent Systems', 'LLMs', 'RAG', 'Generative AI', 'Machine Learning', 'Deep Learning', 'NLP', 'Computer Vision', 'Reinforcement Learning', 'Prompt Engineering', 'Feature Engineering', 'Model Evaluation', 'DSA', 'System Design', 'Software Testing', 'REST APIs', 'Database Design', 'CI/CD', 'Operating Systems', 'Computer Networks']
 };

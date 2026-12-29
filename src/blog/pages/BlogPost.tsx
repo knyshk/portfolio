@@ -32,25 +32,27 @@ interface Comment {
 interface BlogPostProps {
   postId: number;
   navigate: (route: BlogRoute) => void;
-  adminPassword: string | null;
+  adminToken: string | null;
   apiBase: string;
 }
 
-export default function BlogPost({ postId, navigate, adminPassword, apiBase }: BlogPostProps) {
+export default function BlogPost({ postId, navigate, adminToken, apiBase }: BlogPostProps) {
   const [post, setPost] = useState<PostData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const fetchPost = async () => {
     setLoading(true);
+    setLoadError('');
     try {
       const res = await fetch(`${apiBase}/api/blog/posts/${postId}`);
-      if (res.ok) {
-        const data = await res.json();
-        setPost(data);
-      }
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || `Blog service returned ${res.status}`);
+      setPost(data);
     } catch (error) {
       console.error('Failed to fetch post:', error);
+      setLoadError(error instanceof Error ? error.message : 'Unable to load this post.');
     } finally {
       setLoading(false);
     }
@@ -61,11 +63,11 @@ export default function BlogPost({ postId, navigate, adminPassword, apiBase }: B
   }, [postId]);
 
   const handleDelete = async () => {
-    if (!adminPassword) return;
+    if (!adminToken) return;
     try {
       const res = await fetch(`${apiBase}/api/blog/posts/${postId}`, {
         method: 'DELETE',
-        headers: { 'x-admin-password': adminPassword },
+        headers: { Authorization: `Bearer ${adminToken}` },
       });
       if (res.ok) {
         navigate({ page: 'home' });
@@ -152,10 +154,8 @@ export default function BlogPost({ postId, navigate, adminPassword, apiBase }: B
       <div className="text-center py-20">
         <div className="neo-border neo-brutal-shadow bg-paper-bg p-12 max-w-md mx-auto">
           <div className="text-6xl mb-4">🔍</div>
-          <h3 className="font-serif font-black text-2xl uppercase mb-2">Post Not Found</h3>
-          <p className="font-serif italic opacity-60 mb-6">
-            This dispatch seems to have been lost in transit.
-          </p>
+          <h3 className="font-serif font-black text-2xl uppercase mb-2">{loadError ? "The archive could not be reached" : "Post Not Found"}</h3>
+          <p className="font-serif italic opacity-60 mb-6">{loadError || "This dispatch seems to have been lost in transit."}</p>
           <button
             onClick={() => navigate({ page: 'home' })}
             className="neo-border neo-brutal-shadow bg-paper-ink text-paper-bg px-6 py-3 font-serif font-bold uppercase tracking-wider text-sm"
@@ -200,7 +200,7 @@ export default function BlogPost({ postId, navigate, adminPassword, apiBase }: B
         </div>
 
         {/* Admin controls */}
-        {adminPassword && (
+        {adminToken && (
           <div className="flex gap-2 mb-4">
             <button
               onClick={() => navigate({ page: 'editor', id: post.id })}
@@ -267,7 +267,7 @@ export default function BlogPost({ postId, navigate, adminPassword, apiBase }: B
       <BlogComments
         postId={post.id}
         comments={post.comments}
-        adminPassword={adminPassword}
+        adminToken={adminToken}
         apiBase={apiBase}
         onCommentAdded={fetchPost}
       />

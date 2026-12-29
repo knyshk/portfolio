@@ -13,12 +13,12 @@ interface Comment {
 interface BlogCommentsProps {
   postId: number;
   comments: Comment[];
-  adminPassword: string | null;
+  adminToken: string | null;
   apiBase: string;
   onCommentAdded: () => void;
 }
 
-export default function BlogComments({ postId, comments, adminPassword, apiBase, onCommentAdded }: BlogCommentsProps) {
+export default function BlogComments({ postId, comments, adminToken, apiBase, onCommentAdded }: BlogCommentsProps) {
   const [name, setName] = useState('');
   const [content, setContent] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -57,13 +57,13 @@ export default function BlogComments({ postId, comments, adminPassword, apiBase,
   };
 
   const handleDelete = async (commentId: number) => {
-    if (!adminPassword) return;
+    if (!adminToken) return;
     if (!confirm('Delete this comment?')) return;
 
     try {
       const res = await fetch(`${apiBase}/api/blog/posts/${postId}/comments/${commentId}`, {
         method: 'DELETE',
-        headers: { 'x-admin-password': adminPassword },
+        headers: { Authorization: `Bearer ${adminToken}` },
       });
 
       if (res.ok) {
@@ -157,7 +157,7 @@ export default function BlogComments({ postId, comments, adminPassword, apiBase,
                     </span>
                   </div>
                 </div>
-                {adminPassword && (
+                {adminToken && (
                   <button
                     onClick={() => handleDelete(comment.id)}
                     className="text-neo-pink hover:bg-neo-pink/20 p-1 neo-border transition-colors"

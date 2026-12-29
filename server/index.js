@@ -60,8 +60,14 @@ const commentLimiter = rateLimit({
 
 app.use(globalLimiter);
 
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', service: 'portfolio-api' });
+});
+
+// Serve uploads from the directory already used by the repository's stored post media.
+// Keep this path stable so existing /uploads/... post references continue to work.
 // Serve uploaded files
-const uploadsDir = path.join(__dirname, 'data', 'uploads');
+const uploadsDir = path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }

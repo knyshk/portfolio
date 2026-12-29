@@ -8,12 +8,12 @@ import type { BlogRoute } from '../BlogApp';
 interface BlogEditorProps {
   postId?: number;
   navigate: (route: BlogRoute) => void;
-  adminPassword: string | null;
-  onAdminLogin: (password: string) => void;
+  adminToken: string | null;
+  onAdminLogin: (password: string) => Promise<void>;
   apiBase: string;
 }
 
-export default function BlogEditor({ postId, navigate, adminPassword, onAdminLogin, apiBase }: BlogEditorProps) {
+export default function BlogEditor({ postId, navigate, adminToken, onAdminLogin, apiBase }: BlogEditorProps) {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [excerpt, setExcerpt] = useState('');
@@ -23,7 +23,7 @@ export default function BlogEditor({ postId, navigate, adminPassword, onAdminLog
   const [showPreview, setShowPreview] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  const [needsAuth, setNeedsAuth] = useState(!adminPassword);
+  const [needsAuth, setNeedsAuth] = useState(!adminToken);
   const [authPassword, setAuthPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -32,7 +32,7 @@ export default function BlogEditor({ postId, navigate, adminPassword, onAdminLog
 
   // Fetch existing post if editing
   useEffect(() => {
-    if (postId && adminPassword) {
+    if (postId && adminToken) {
       fetch(`${apiBase}/api/blog/posts/${postId}`)
         .then(res => res.json())
         .then(data => {
@@ -46,24 +46,16 @@ export default function BlogEditor({ postId, navigate, adminPassword, onAdminLog
         })
         .catch(err => console.error('Failed to fetch post:', err));
     }
-  }, [postId, adminPassword]);
+  }, [postId, adminToken]);
 
   const handleAuth = async () => {
     try {
-      const res = await fetch(`${apiBase}/api/blog/auth`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: authPassword }),
-      });
-      if (res.ok) {
-        onAdminLogin(authPassword);
-        setNeedsAuth(false);
-        setAuthError('');
-      } else {
-        setAuthError('Invalid password');
-      }
-    } catch {
-      setAuthError('Server error');
+      await onAdminLogin(authPassword);
+      setNeedsAuth(false);
+      setAuthError('');
+      setAuthPassword('');
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : 'Authentication failed');
     }
   };
 
@@ -81,7 +73,7 @@ export default function BlogEditor({ postId, navigate, adminPassword, onAdminLog
 
   const handleInlineFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !adminPassword) return;
+    if (!file || !adminToken) return;
 
     const formData = new FormData();
     formData.append('image', file); // keeping field name 'image' because multer uses upload.single('image')
@@ -89,7 +81,7 @@ export default function BlogEditor({ postId, navigate, adminPassword, onAdminLog
     try {
       const res = await fetch(`${apiBase}/api/blog/upload`, {
         method: 'POST',
-        headers: { 'x-admin-password': adminPassword },
+        headers: { Authorization: `Bearer ${adminToken}` },
         body: formData,
       });
       const data = await res.json();
@@ -126,7 +118,7 @@ export default function BlogEditor({ postId, navigate, adminPassword, onAdminLog
       return;
     }
 
-    if (!adminPassword) {
+    if (!adminToken) {
       setNeedsAuth(true);
       return;
     }
@@ -149,7 +141,7 @@ export default function BlogEditor({ postId, navigate, adminPassword, onAdminLog
 
       const res = await fetch(url, {
         method: postId ? 'PUT' : 'POST',
-        headers: { 'x-admin-password': adminPassword },
+        headers: { Authorization: `Bearer ${adminToken}` },
         body: formData,
       });
 
