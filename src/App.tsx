@@ -4,7 +4,6 @@ import { ParallaxProvider } from 'react-scroll-parallax';
 import Lenis from 'lenis';
 import { ClickSpark, FloatingShapes } from './components/Animations';
 import { PROJECTS } from './data/portfolioData';
-import AboutSection from './sections/AboutSection';
 import AchievementsSection from './sections/AchievementsSection';
 import CertificationsSection from './sections/CertificationsSection';
 import CompetitiveSection from './sections/CompetitiveSection';
@@ -19,6 +18,7 @@ import ProjectsGridSection from './sections/ProjectsGridSection';
 import ProjectsHeaderSection from './sections/ProjectsHeaderSection';
 import QuickStatsSection from './sections/QuickStatsSection';
 import SkillsSection from './sections/SkillsSection';
+import GitHubActivitySection from './sections/GitHubActivitySection';
 import LoadingScreen from './components/LoadingScreen';
 import BlogApp from './blog/BlogApp';
 
@@ -95,7 +95,6 @@ export default function App() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
           <HeroSection />
           <QuickStatsSection />
-          <AboutSection />
           <SkillsSection />
           <ProjectsHeaderSection />
           <ProjectsGridSection projects={PROJECTS} />
@@ -103,6 +102,7 @@ export default function App() {
             <div className="newspaper-divider !my-0" />
           </div>
           <ExperienceSection />
+          <GitHubActivitySection />
           <EducationSection />
           <CertificationsSection />
           <CompetitiveSection />

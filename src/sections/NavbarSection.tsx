@@ -1,7 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { Magnet } from '../components/Animations';
-import { NAV_ITEMS } from '../data/portfolioData';
 
 interface NavbarSectionProps {
   isMenuOpen: boolean;

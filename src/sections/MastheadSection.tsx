@@ -1,47 +1,28 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail } from 'lucide-react';
-import portrait1 from '../assets/portrait1.png';
+import { Github, Linkedin, Mail, Download } from 'lucide-react';
+import cvPdf from '../assets/Kanishk_Jain___CV.pdf';
 
 export default function MastheadSection() {
   return (
-    <header className="mb-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
-        <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-[#77736b]">
-          Portfolio · 2026 edition
-        </p>
-        <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-[#77736b]">
-          Alwar, Rajasthan, India
-        </p>
-      </div>
-      <div className="newspaper-divider !my-0" />
-      <div className="py-7 flex flex-col sm:flex-row items-center sm:items-center justify-between gap-7">
-        <div className="w-full flex-1 text-center sm:text-left">
-          <motion.h1 initial={{ x: -24, opacity: 0 }} animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: .55 }}
-            className="font-serif font-normal text-6xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[.83] tracking-[-.055em]">
-            Kanishk <span className="italic text-[#8a8173]">Jain</span>
-          </motion.h1>
-          <p className="mt-5 font-sans text-sm md:text-base tracking-wide text-[#605d56]">
-            Computer Science & Artificial Intelligence · Full Stack Development
-          </p>
-          <div className="flex items-center justify-center sm:justify-start gap-4 mt-5 text-[#706c63]">
-            <a aria-label="GitHub" href="https://github.com/knyshk" target="_blank" rel="noreferrer" className="hover:text-paper-ink transition-colors"><Github size={18} /></a>
-            <a aria-label="LinkedIn" href="https://linkedin.com/in/kanishk-jain-ai" target="_blank" rel="noreferrer" className="hover:text-paper-ink transition-colors"><Linkedin size={18} /></a>
-            <a aria-label="Email" href="mailto:kanishk.jain0510@gmail.com" className="hover:text-paper-ink transition-colors"><Mail size={18} /></a>
-          </div>
+    <header className="mb-7">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+          className="font-serif text-3xl md:text-4xl font-normal tracking-tight">
+          <span className="relative inline-block after:absolute after:left-0 after:bottom-0 after:h-px after:w-full after:bg-current after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform">Kanishk Jain</span>
+        </motion.h1>
+        <div className="flex items-center gap-4 text-[var(--muted)]">
+          <a aria-label="GitHub" href="https://github.com/knyshk" target="_blank" rel="noreferrer" className="hover:text-[var(--ink)] transition-colors"><Github size={19}/></a>
+          <a aria-label="LinkedIn" href="https://www.linkedin.com/in/kanishk-jain-ai/" target="_blank" rel="noreferrer" className="hover:text-[var(--ink)] transition-colors"><Linkedin size={19}/></a>
+          <a aria-label="Email" href="mailto:kanishk.jain0510@gmail.com" className="hover:text-[var(--ink)] transition-colors"><Mail size={19}/></a>
+          <a aria-label="Download resume" href={cvPdf} download="Kanishk_Jain_Resume.pdf" className="hover:text-[var(--ink)] transition-colors"><Download size={18}/></a>
         </div>
-        <motion.div initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: .12, duration: .5 }} className="relative shrink-0">
-          <img src={portrait1} alt="Kanishk Jain" className="w-32 h-32 sm:w-36 sm:h-36 md:w-44 md:h-44 object-cover rounded-full grayscale-[18%]" />
-          <span className="absolute -bottom-1 -right-1 bg-paper-bg border border-[#dedbd4] rounded-full px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#77736b]">CS + AI</span>
-        </motion.div>
       </div>
-      <div className="flex items-center gap-3 mb-3">
-        <div className="h-px flex-1 bg-[#c9c5bb]" />
-        <p className="font-serif italic text-base sm:text-lg text-center text-[#5c584f]">Building intelligent systems, from model to product.</p>
-        <div className="h-px flex-1 bg-[#c9c5bb]" />
+      <div className="mt-3 space-y-1 text-sm leading-relaxed text-[var(--muted)]">
+        <p><span className="text-[var(--ink)] font-medium">Computer Science & AI undergraduate</span> at JK Lakshmipat University, with a semester exchange at IIT Jammu.</p>
+        <p>Building multi-agent AI systems, RAG pipelines, LLM-integrated applications, and full-stack software.</p>
+        <p>Interested in AI engineering, backend systems, and turning complex ideas into useful products.</p>
       </div>
-      <div className="newspaper-divider !my-0" />
+      <div className="my-6 border-t border-[var(--line)]" />
     </header>
   );
 }
