@@ -4,7 +4,7 @@ import { ChevronDown, BriefcaseBusiness } from "lucide-react";
 
 export default function Timeline() {
   const [open, setOpen] = useState(true);
-  return <section className="mt-4">
+  return <section id="experience" className="mt-4">
     <h2 className="pb-2 font-custom text-3xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50"><span className="link--elara">Experience</span></h2>
     <div className="mb-4 border-t border-[var(--pattern-fg)]"/>
     <article className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
