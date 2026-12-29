@@ -8,6 +8,8 @@ import GithubGraph from "@/components/githubgraph";
 import Skills from "@/components/skills";
 import GetInTouch from "@/components/get-in-touch";
 import Link from "next/link";
+import Image from "next/image";
+import LiveClock from "@/components/LiveClock";
 import type { ReactNode } from "react";
 
 const socials = [
@@ -32,9 +34,17 @@ function SectionHeading({ children }: { children: ReactNode }) {
 export default function Home() {
   return (
     <div className="relative flex min-h-screen justify-center overflow-hidden font-sans">
-      <Container className="mx-auto min-h-screen px-5 pt-24 sm:px-8 md:px-14 md:pt-28 md:pb-10">
+      <Container id="top" className="mx-auto min-h-screen px-5 pt-20 sm:px-8 md:px-14 md:pt-24 md:pb-10">
         <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-full w-3 border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] bg-fixed opacity-60 dark:opacity-10 sm:w-6" />
         <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-full w-3 border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] bg-fixed opacity-60 dark:opacity-10 sm:w-6" />
+
+        <div className="relative mb-8 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-950 dark:border-neutral-800">
+          <Image src="/hero-banner.webp" alt="Night landscape banner" width={552} height={159} priority className="h-36 w-full object-cover sm:h-44 md:h-48" />
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/80 via-black/30 to-transparent px-4 pb-3 pt-10 sm:px-5">
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/70">Personal portfolio · Jaipur, India</p>
+            <LiveClock />
+          </div>
+        </div>
 
         <header className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -63,7 +73,7 @@ export default function Home() {
 
         <div className="my-7 border-t border-[var(--pattern-fg)]" />
 
-        <section aria-labelledby="featured-work">
+        <section id="projects" aria-labelledby="featured-work">
           <div className="mb-2 flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 id="featured-work" className="font-custom text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl dark:text-neutral-50">Selected projects</h2>
@@ -77,12 +87,12 @@ export default function Home() {
         <div className="my-2 border-t border-[var(--pattern-fg)]" />
         <Timeline />
 
-        <section className="mt-8">
+        <section id="expertise" className="mt-8">
           <SectionHeading>Technical expertise</SectionHeading>
           <Skills />
         </section>
 
-        <section className="mt-8">
+        <section id="education" className="mt-8">
           <SectionHeading>Education</SectionHeading>
           <div className="space-y-5 text-sm">
             <article>
@@ -98,7 +108,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mt-8">
+        <section id="research" className="mt-8">
           <SectionHeading>Research, certifications and activities</SectionHeading>
           <div className="space-y-4 text-sm leading-6 text-neutral-700 dark:text-neutral-300">
             <article>
@@ -123,25 +133,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mt-8">
-          <SectionHeading>Selected writing</SectionHeading>
-          <p className="mb-4 text-sm leading-6 text-neutral-600 dark:text-neutral-400">Build notes and technical explorations from projects I am working on.</p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Link href="/blog/agora-multi-agent-systems" className="group rounded-xl border border-neutral-200 p-4 transition hover:border-neutral-400 hover:bg-white dark:border-neutral-800 dark:hover:border-neutral-700 dark:hover:bg-neutral-900/40">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-neutral-400">Multi-agent systems · 29 Dec 2026</p>
-              <h3 className="mt-2 font-custom text-xl font-bold text-neutral-900 group-hover:text-neutral-600 dark:text-neutral-100 dark:group-hover:text-neutral-300">Designing a Collaborative Multi-Agent Workflow</h3>
-              <p className="mt-2 text-xs leading-5 text-neutral-600 dark:text-neutral-400">Architecture notes from building AGORA with dependency-aware task graphs, agent routing and human approval.</p>
-            </Link>
-            <Link href="/blog/newscope-rag-news-analysis" className="group rounded-xl border border-neutral-200 p-4 transition hover:border-neutral-400 hover:bg-white dark:border-neutral-800 dark:hover:border-neutral-700 dark:hover:bg-neutral-900/40">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-neutral-400">RAG · 29 Dec 2026</p>
-              <h3 className="mt-2 font-custom text-xl font-bold text-neutral-900 group-hover:text-neutral-600 dark:text-neutral-100 dark:group-hover:text-neutral-300">Building a News Analysis Pipeline with RAG</h3>
-              <p className="mt-2 text-xs leading-5 text-neutral-600 dark:text-neutral-400">How Newscope combines RSS ingestion, vector retrieval and agent-assisted analysis.</p>
-            </Link>
-          </div>
-          <Link href="/blog" className="mt-4 inline-flex items-center text-sm text-neutral-600 underline underline-offset-4 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white">Explore all writing</Link>
-        </section>
-
-        <section className="mt-8">
+        <section id="activity" className="mt-8">
           <SectionHeading>Open source activity</SectionHeading>
           <p className="mb-4 text-sm text-neutral-600 dark:text-neutral-400">A snapshot of public contributions. Project quality and shipped work remain the primary evidence of engineering ability.</p>
           <GithubGraph />
