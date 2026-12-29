@@ -1,0 +1,33 @@
+---
+slug: "newscope-rag-news-analysis"
+title: "Building a News Analysis Pipeline with RAG"
+description: "How Newscope combines RSS ingestion, vector retrieval and agent-assisted analysis."
+date: "2026-12-29"
+image: "https://raw.githubusercontent.com/AshutoshX11/Portfoliov1/main/public/Screenshot%202026-02-07%20234301.png"
+tags:
+  - RAG
+  - LangChain
+  - News Analysis
+---
+
+# Why build a retrieval pipeline for news?
+
+Newscope is a RAG-powered news analysis project. Its goal is to make a growing collection of news articles easier to search and analyze, rather than relying on a model's ungrounded recall.
+
+## Ingestion before generation
+
+The pipeline collects articles from more than ten RSS feeds. The project dataset contains over 500 articles, which are indexed in ChromaDB for retrieval.
+
+## Retrieval as the grounding layer
+
+At query time, relevant article content can be retrieved from the vector store and supplied to the analysis workflow. This provides source material for the generated response.
+
+## Keep model providers interchangeable
+
+The project supports GPT and Gemini as interchangeable providers. Separating retrieval from the model provider makes it easier to compare model behavior without rebuilding the ingestion pipeline.
+
+## Implementation stack
+
+Python, LangChain, RAG, ChromaDB, Gemini and OpenAI, with Streamlit for the application interface.
+
+The project demonstrates a practical RAG workflow: ingest a defined corpus, index it, retrieve relevant context and then generate an answer. Retrieval quality and source freshness remain important constraints for any news analysis system.
