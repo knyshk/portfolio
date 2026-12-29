@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { Github, Linkedin, Mail } from "lucide-react";
+import Container from "./containers";
+export default function Footer(){return <footer className="w-full bg-neutral-50 dark:bg-neutral-950"><Container className="flex flex-col items-center justify-between gap-4 border border-neutral-200 py-4 sm:flex-row dark:border-neutral-800"><p className="font-custom2 text-sm text-neutral-600 dark:text-neutral-400">Built by Kanishk Jain</p><div className="flex items-center gap-4"><Link href="https://github.com/knyshk" target="_blank" aria-label="GitHub"><Github size={15}/></Link><Link href="https://linkedin.com/in/kanishk-jain-ai" target="_blank" aria-label="LinkedIn"><Linkedin size={15}/></Link><Link href="mailto:kanishk.jain0510@gmail.com" aria-label="Email"><Mail size={15}/></Link></div></Container></footer>}
