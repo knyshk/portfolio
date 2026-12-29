@@ -57,10 +57,10 @@ const Navbar = () => {
         <Link href="/" className="hover:opacity-75 transition-opacity duration-300">
           <Image
             className="w-9 h-9 rounded-full shadow-sm"
-            src="/Avatar11.jpg"
+            src="https://raw.githubusercontent.com/AshutoshX11/Portfoliov1/main/public/Avatar11.jpg"
             width={100}
             height={100}
-            alt="Avatar"
+            alt="Portfolio reference avatar"
           />
         </Link>
 
