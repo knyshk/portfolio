@@ -38,7 +38,7 @@ export default function FractalTree() {
         const r180 = Math.PI;
         const r90 = Math.PI / 2;
         const r15 = Math.PI / 12;
-        const color = theme === 'dark' ? '#a3a3a365' : '#52525245';
+        const color = theme === 'dark' ? '#d4d4d8c9' : '#40404080';
 
         const { random } = Math;
         const MIN_BRANCH = 30;
@@ -132,7 +132,7 @@ export default function FractalTree() {
 
         const start = () => {
             ctx.clearRect(0, 0, size.width, size.height);
-            ctx.lineWidth = 1.25;
+            ctx.lineWidth = 1.65;
             ctx.strokeStyle = color;
             prevSteps = [];
             steps = [];
