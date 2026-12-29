@@ -104,7 +104,7 @@ export default function BlogApp({ onNavigateHome }: { onNavigateHome: () => void
 
         <AnimatePresence mode="wait">
           {route.page === 'home' && <motion.div key="home" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
-            <BlogHome navigate={navigate} adminToken={adminToken} onAdminLogin={handleAdminLogin} apiBase={API_BASE} />
+            <BlogHome navigate={navigate} adminToken={adminToken} apiBase={API_BASE} />
           </motion.div>}
           {route.page === 'post' && <motion.div key={`post-${route.id}`} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
             <BlogPost postId={route.id} navigate={navigate} adminToken={adminToken} apiBase={API_BASE} />

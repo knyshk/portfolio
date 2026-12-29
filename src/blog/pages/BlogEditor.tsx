@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type ChangeEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Image, Eye, EyeOff, Upload, Save, ArrowLeft } from 'lucide-react';
 import { marked } from 'marked';
@@ -59,7 +59,7 @@ export default function BlogEditor({ postId, navigate, adminToken, onAdminLogin,
     }
   };
 
-  const handleCoverChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleCoverChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       setCoverImage(file);
@@ -71,7 +71,7 @@ export default function BlogEditor({ postId, navigate, adminToken, onAdminLogin,
     }
   };
 
-  const handleInlineFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInlineFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file || !adminToken) return;
 
