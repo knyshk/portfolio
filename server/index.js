@@ -149,7 +149,7 @@ const upload = multer({
 // ─────────────────────────────────────────────
 function requireAdmin(req, res, next) {
   const authorization = req.headers.authorization || '';
-  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  const match = authorization.match(/^Bearer\s+(.+)$/i);
   const token = match?.[1];
   const expiresAt = token ? adminTokens.get(token) : null;
 
