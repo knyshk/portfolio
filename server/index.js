@@ -18,7 +18,9 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const ADMIN_PASSWORD = process.env.BLOG_ADMIN_PASSWORD || 'admin123';
+const ADMIN_PASSWORD = process.env.BLOG_ADMIN_PASSWORD;
+const adminTokens = new Map();
+const ADMIN_TOKEN_TTL_MS = 6 * 60 * 60 * 1000;
 
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
@@ -146,10 +148,16 @@ const upload = multer({
 // Auth Middleware
 // ─────────────────────────────────────────────
 function requireAdmin(req, res, next) {
-  const authHeader = req.headers['x-admin-password'];
-  if (!authHeader || authHeader !== ADMIN_PASSWORD) {
-    return res.status(401).json({ error: 'Unauthorized' });
+  const authorization = req.headers.authorization || '';
+  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  const token = match?.[1];
+  const expiresAt = token ? adminTokens.get(token) : null;
+
+  if (!token || !expiresAt || expiresAt <= Date.now()) {
+    if (token) adminTokens.delete(token);
+    return res.status(401).json({ error: 'Admin session expired. Please sign in again.' });
   }
+
   next();
 }
 
@@ -213,14 +221,23 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
 // Blog API Routes
 // ─────────────────────────────────────────────
 
-// Auth check
+// Admin login issues a short-lived token. The raw password is never stored in the browser.
 app.post('/api/blog/auth', authLimiter, (req, res) => {
-  const { password } = req.body;
-  if (password === ADMIN_PASSWORD) {
-    res.json({ success: true });
-  } else {
-    res.status(401).json({ error: 'Invalid password' });
+  if (!ADMIN_PASSWORD) {
+    return res.status(503).json({ error: 'Blog admin is not configured on the server.' });
   }
+
+  const supplied = Buffer.from(String(req.body?.password || ''), 'utf8');
+  const expected = Buffer.from(ADMIN_PASSWORD, 'utf8');
+  const valid = supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected);
+
+  if (!valid) {
+    return res.status(401).json({ error: 'Invalid password' });
+  }
+
+  const token = crypto.randomBytes(32).toString('hex');
+  adminTokens.set(token, Date.now() + ADMIN_TOKEN_TTL_MS);
+  res.json({ success: true, token, expiresIn: ADMIN_TOKEN_TTL_MS });
 });
 
 // Get all posts (paginated)
