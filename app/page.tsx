@@ -8,6 +8,7 @@ import GithubGraph from "@/components/githubgraph";
 import Skills from "@/components/skills";
 import GetInTouch from "@/components/get-in-touch";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 const socials = [
   { name: "GitHub", icon: Github, url: "https://github.com/knyshk" },
@@ -16,7 +17,7 @@ const socials = [
   { name: "Resume", icon: FileText, url: "/Kanishk_Jain_Resume.pdf" },
 ];
 
-function SectionHeading({ children }: { children: React.ReactNode }) {
+function SectionHeading({ children }: { children: ReactNode }) {
   return (
     <>
       <div className="mb-3 border-t border-[var(--pattern-fg)]" />
