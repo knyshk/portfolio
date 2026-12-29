@@ -1,12 +1,12 @@
 {
-  "name": "portfoliov1",
+  "name": "kanishk-portfolio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint app components lib util"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
