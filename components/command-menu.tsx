@@ -182,7 +182,7 @@ export function CommandMenu() {
                     <CommandGroup heading="Links">
                         <CommandItem onSelect={() => runCommand(() => openExternal("https://github.com/knyshk"))} className="rounded-lg py-3">
                             <SiX className="mr-2 h-4 w-4 text-neutral-500" />
-                            <span>X Profile</span>
+                            <span>Email</span>
                             <CommandShortcut className="font-mono text-[10px] bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 rounded border border-neutral-200 dark:border-neutral-700">shift + X</CommandShortcut>
                         </CommandItem>
                         <CommandItem onSelect={() => runCommand(() => openExternal("https://linkedin.com/in/kanishk-jain-ai"))} className="rounded-lg py-3">
