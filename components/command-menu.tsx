@@ -90,13 +90,13 @@ export function CommandMenu() {
                 // Links
                 else if (key === 'x') {
                     e.preventDefault()
-                    runCommand(() => openExternal("https://twitter.com"))
+                    runCommand(() => openExternal("https://github.com/knyshk"))
                 } else if (key === 'l') {
                     e.preventDefault()
-                    runCommand(() => openExternal("https://linkedin.com"))
+                    runCommand(() => openExternal("https://linkedin.com/in/kanishk-jain-ai"))
                 } else if (key === 'g') {
                     e.preventDefault()
-                    runCommand(() => openExternal("https://github.com"))
+                    runCommand(() => openExternal("https://github.com/knyshk"))
                 } else if (key === 'e') {
                     e.preventDefault()
                     runCommand(() => router.push("/Contact"))
@@ -180,17 +180,17 @@ export function CommandMenu() {
                     <CommandSeparator className="my-2" />
 
                     <CommandGroup heading="Links">
-                        <CommandItem onSelect={() => runCommand(() => openExternal("https://twitter.com"))} className="rounded-lg py-3">
+                        <CommandItem onSelect={() => runCommand(() => openExternal("https://github.com/knyshk"))} className="rounded-lg py-3">
                             <SiX className="mr-2 h-4 w-4 text-neutral-500" />
                             <span>X Profile</span>
                             <CommandShortcut className="font-mono text-[10px] bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 rounded border border-neutral-200 dark:border-neutral-700">shift + X</CommandShortcut>
                         </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => openExternal("https://linkedin.com"))} className="rounded-lg py-3">
+                        <CommandItem onSelect={() => runCommand(() => openExternal("https://linkedin.com/in/kanishk-jain-ai"))} className="rounded-lg py-3">
                             <SiLinkedin className="mr-2 h-4 w-4 text-neutral-500" />
                             <span>LinkedIn Profile</span>
                             <CommandShortcut className="font-mono text-[10px] bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 rounded border border-neutral-200 dark:border-neutral-700">shift + L</CommandShortcut>
                         </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => openExternal("https://github.com"))} className="rounded-lg py-3">
+                        <CommandItem onSelect={() => runCommand(() => openExternal("https://github.com/knyshk"))} className="rounded-lg py-3">
                             <SiGithub className="mr-2 h-4 w-4 text-neutral-500" />
                             <span>GitHub Profile</span>
                             <CommandShortcut className="font-mono text-[10px] bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 rounded border border-neutral-200 dark:border-neutral-700">shift + G</CommandShortcut>
