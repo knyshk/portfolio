@@ -6,7 +6,9 @@ import { Github, ExternalLink } from "lucide-react";
 
 const asset = (name: string) => `https://raw.githubusercontent.com/AshutoshX11/Portfoliov1/main/public/${name}`;
 
-const projects = [
+type Project = { title: string; subtitle: string; image: string; href?: string; description: string; tech: string[] };
+
+const projects: Project[] = [
   {
     title: "AGORA",
     subtitle: "Collaborative multi-agent orchestration with measured trust",
