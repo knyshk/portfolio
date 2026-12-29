@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/containers";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
@@ -40,8 +41,8 @@ const Navbar = () => {
         transition={{ type: "spring", stiffness: 100, damping: 20 }}
         className="fixed inset-x-0 z-50 mx-auto flex items-center justify-between bg-neutral-50/90 px-2 py-2 font-custom tracking-wide text-neutral-900 backdrop-blur-lg transition-colors duration-300 dark:bg-neutral-950/85 dark:text-neutral-50 sm:px-3"
       >
-        <Link href="/" aria-label="Kanishk Jain home" className="ml-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white text-[11px] font-semibold tracking-tight text-neutral-900 transition hover:opacity-75 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100">
-          KJ
+        <Link href="/" aria-label="Kanishk Jain home" className="ml-1 block h-8 w-8 shrink-0 overflow-hidden rounded-full border border-neutral-300 bg-white transition hover:opacity-75 dark:border-neutral-700 dark:bg-neutral-900">
+          <Image src="/profile.webp" alt="Kanishk Jain" width={32} height={32} priority className="h-full w-full object-cover" />
         </Link>
 
         <div className="ml-auto flex min-w-0 items-center justify-end gap-0.5 sm:gap-1" onMouseLeave={() => setHovered(null)}>
