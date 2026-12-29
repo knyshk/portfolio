@@ -1,70 +1,52 @@
-# Kanishk Jain · Portfolio
+# Kanishk Jain Portfolio
 
-Personal portfolio built with React, Vite, Tailwind CSS, and Framer Motion. It presents my work in AI/ML engineering, multi-agent systems, RAG, computer vision, and full-stack development, alongside a connected blog.
-
-**Live portfolio:** https://knyshk-portfolio.netlify.app  
-**GitHub:** https://github.com/knyshk  
-**LinkedIn:** https://linkedin.com/in/kanishk-jain-ai
-
-## Sections
-
-- Introduction and profile
-- About and technical skills
-- Selected projects: AGORA, Newscope, Vision, and SVD-based image steganography
-- Full-stack development experience at WebClan Solutions
-- Education at JK Lakshmipat University and semester exchange at IIT Jammu
-- Certifications, hackathons, and ongoing research
-- Contact form and The Kanishk Chronicle blog
+Personal portfolio migrated to the Next.js stack used by the supplied reference project.
 
 ## Stack
 
-**Frontend:** React, TypeScript, Vite, Tailwind CSS, Framer Motion, Lenis, React Scroll Parallax  
-**Backend:** Node.js, Express, SQLite (better-sqlite3), Nodemailer  
-**Blog:** React pages backed by Express API, SQLite persistence, Markdown rendering, uploads, comments, and voting.
+- Next.js 16 App Router
+- React 19.2 and TypeScript
+- Tailwind CSS 4
+- Framer Motion
+- next-themes for light and dark themes
+- MDX and gray-matter for file-based blog posts
+- Lucide React and React Icons
+- Vercel Analytics and Speed Insights
+
+The reference design's existing visual assets are currently loaded from the public image paths in the supplied template repository. They can be copied into this repository's `public/` directory later to remove that external asset dependency.
 
 ## Local development
 
-Requirements: Node.js 20+ and npm.
+Requirements: Node.js 22 and pnpm 10.
 
 ```bash
-npm install
-cd server && npm install && cd ..
-cp .env.example .env
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-The frontend runs at http://localhost:3000 and the Express API defaults to http://localhost:5000.
+Open http://localhost:3000.
 
-## Environment configuration
+Production build:
 
-The portfolio frontend and Express API may be deployed separately.
+```bash
+pnpm build
+pnpm start
+```
 
-**Netlify frontend build variable**
+## Blog
 
-- `VITE_API_URL`: the public origin of the deployed Express API, for example `https://your-api-service.example`. Do not include a trailing slash. When omitted, the frontend uses same-origin `/api` routes, which requires a proxy/rewrite to the API.
+Blog posts are MDX files in `data/`. Add a new `.mdx` file with frontmatter fields `slug`, `title`, `description`, `date`, `image` and optional `tags`. The blog index reads the MDX files at runtime.
 
-**Backend service variables**
+The previous Express service in `server/` is retained as a separate legacy API for existing blog/contact data. The migrated Next.js frontend currently uses the reference ZIP's MDX blog implementation and does not depend on that API for displaying posts.
 
-- `BLOG_ADMIN_PASSWORD`: required, strong private password for blog administration. There is no default password.
-- `GMAIL_EMAIL`: Gmail account used by the contact form.
-- `GMAIL_APP_PASSWORD`: Gmail app password used by Nodemailer.
-- `PORT`: supplied automatically by most hosting platforms.
+## Deployment
 
-After changing `VITE_API_URL`, rebuild and redeploy the Netlify site. The API can be checked at `/api/health` on the backend origin.
+The frontend is configured for Netlify with the Next.js runtime plugin. Connect this repository to Netlify, use the `main` branch, and let Netlify detect the Next.js app. Build command: `pnpm build`.
 
-## Blog and stored media
+The separate Express API can continue running on Railway. Its secrets are listed in `.env.example` and must be configured in Railway, not committed to Git.
 
-The blog reads and writes its SQLite database at `server/data/blog.db`. Existing uploaded media is served from `server/uploads` under the public `/uploads` path. Keep both locations on persistent storage in production. Do not deploy the backend on ephemeral storage if you need posts and uploads to survive service restarts or redeployments.
+## Profile
 
-Blog admin login returns a short-lived bearer token. The browser keeps this token in memory only; it does not persist the raw admin password in browser storage.
-
-## Featured work
-
-- **AGORA:** collaborative multi-agent orchestration with dependency-aware task graphs, trust-aware routing, human approval, execution replay, MCP integration, and audit logging.
-- **Newscope:** RAG-based news analysis over RSS feeds and a ChromaDB article corpus, with interchangeable GPT and Gemini backends.
-- **Vision:** real-time scene explanation combining object detection, OCR, distance estimation, and voice control for accessibility.
-- **SVD Image Steganography:** deterministic UTF-8 text embedding and extraction using singular value decomposition.
-
-## Contact
-
-kanishk.jain0510@gmail.com
+- GitHub: https://github.com/knyshk
+- LinkedIn: https://linkedin.com/in/kanishk-jain-ai
+- Email: kanishk.jain0510@gmail.com
