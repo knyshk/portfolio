@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Github, ExternalLink } from "lucide-react";
+import { Github } from "lucide-react";
 
 const asset = (name: string) => `https://raw.githubusercontent.com/AshutoshX11/Portfoliov1/main/public/${name}`;
 
