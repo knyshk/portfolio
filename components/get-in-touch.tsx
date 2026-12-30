@@ -17,7 +17,8 @@ export default function GetInTouch() {
     event.preventDefault();
     setFormStatus("Sending...");
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const body = new URLSearchParams();
 
     formData.forEach((value, key) => {
@@ -36,7 +37,7 @@ export default function GetInTouch() {
       if (!response.ok) throw new Error("Submission failed");
 
       setFormStatus("Message submitted successfully.");
-      event.currentTarget.reset();
+      form.reset();
     } catch {
       setFormStatus("Unable to send your message. Please try again.");
     }
