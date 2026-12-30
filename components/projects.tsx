@@ -12,7 +12,7 @@ const projects: Project[] = [
   {
     title: "AGORA",
     subtitle: "Collaborative multi-agent orchestration with measured trust",
-    image: asset("Screenshot%202026-02-07%20233440.png"),
+    image: "/agora.png",
     href: "https://github.com/knyshk/AGORA",
     description: "A multi-agent workspace coordinating research, drafting, charting and fact-checking through dependency-aware task graphs. Includes reputation-based routing, source-aware conflict resolution, human approval, execution replay, WebSocket collaboration and MCP integration.",
     tech: ["Python", "FastAPI", "React", "PostgreSQL", "Redis", "WebSockets", "MCP", "Docker"],
@@ -20,7 +20,7 @@ const projects: Project[] = [
   {
     title: "Newscope",
     subtitle: "RAG-powered news analysis",
-    image: asset("Screenshot%202026-02-07%20234301.png"),
+    image: "/newscope.png",
     href: "https://github.com/knyshk/newscope",
     description: "A news analysis pipeline ingesting articles from 10+ RSS feeds, indexing 500+ articles in ChromaDB and supporting agent-assisted retrieval with interchangeable GPT and Gemini providers.",
     tech: ["Python", "LangChain", "RAG", "ChromaDB", "Gemini", "OpenAI", "Streamlit"],
@@ -28,14 +28,14 @@ const projects: Project[] = [
   {
     title: "Vision",
     subtitle: "Real-time scene explainer for visually impaired users",
-    image: asset("Screenshot%202026-02-07%20233831.png"),
+    image: "/vision.png",
     description: "A computer vision application combining YOLOv8 object detection, CLAHE-enhanced EasyOCR, Gemini 2.0 Flash and distance estimation to describe nearby scenes, with voice-command support.",
     tech: ["Python", "Flask", "YOLOv8", "EasyOCR", "Gemini", "CUDA"],
   },
   {
     title: "SVD Image Steganography",
     subtitle: "Image-based message encoding and extraction",
-    image: asset("Screenshot%202026-02-07%20234011.png"),
+    image: "/steganography.png",
     href: "https://github.com/knyshk/SVD-Based-Image-Steganography",
     description: "A steganography implementation embedding UTF-8 text into an image’s blue channel using singular value decomposition, with non-blind extraction and no perceptible image degradation in testing.",
     tech: ["Python", "NumPy", "SVD", "Pillow", "Matplotlib"],

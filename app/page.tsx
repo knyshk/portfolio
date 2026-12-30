@@ -41,7 +41,7 @@ export default function Home() {
         <div id="top" className="relative mb-8 aspect-[59/22] scroll-mt-24 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-950 dark:border-neutral-800">
           <Image src="/hero-banner.webp" alt="Night landscape banner" width={552} height={159} priority className="h-full w-full object-cover object-center" />
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/80 via-black/30 to-transparent px-4 pb-3 pt-10 sm:px-5">
-            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/70">Personal portfolio · Jaipur, India</p>
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/70"> Alwar · India</p>
             <LiveClock />
           </div>
         </div>
