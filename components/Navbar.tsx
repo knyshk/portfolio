@@ -1,34 +1,52 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/containers";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { ThemeToggleButton } from "@/components/ui/skiper-ui/skiper26";
 import { CommandMenu } from "@/components/command-menu";
+import { ChevronDown, X } from "lucide-react";
 
 const mobileSections = [
+  { title: "Home", href: "#top" },
   { title: "Projects", href: "#projects" },
   { title: "Experience", href: "#experience" },
-  { title: "Skills", href: "#expertise" },
+  { title: "Technical expertise", href: "#expertise" },
   { title: "Education", href: "#education" },
-  { title: "Contact", href: "#contact" },
+  { title: "Research", href: "#research" },
+  { title: "GitHub activity", href: "#activity" },
+  { title: "Get in touch", href: "#contact" },
 ];
 
 const Navbar = () => {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (latest) => setScrolled(latest > 20));
 
   useEffect(() => {
-    const updateViewport = () => setIsDesktop(window.innerWidth >= 768);
+    const updateViewport = () => {
+      const desktop = window.innerWidth >= 768;
+      setIsDesktop(desktop);
+      if (desktop) setMobileMenuOpen(false);
+    };
     updateViewport();
     window.addEventListener("resize", updateViewport);
     return () => window.removeEventListener("resize", updateViewport);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileMenuOpen]);
 
   return (
     <Container>
@@ -47,18 +65,43 @@ const Navbar = () => {
           <Image src="/profile.webp" alt="Kanishk Jain" width={32} height={32} priority className="h-full w-full object-cover" />
         </Link>
 
-        <div className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] md:hidden">
-          <div className="flex min-w-max items-center justify-center gap-3 px-1">
-            {mobileSections.map((item) => (
-              <a key={item.href} href={item.href} className="whitespace-nowrap py-2 text-[10px] uppercase tracking-wider text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white">
-                {item.title}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <ThemeToggleButton variant="circle" start="top-right" />
+
+          {!isDesktop && (
+            <div className="relative">
+              <button
+                type="button"
+                aria-label={mobileMenuOpen ? "Close section navigation" : "Open section navigation"}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-section-menu"
+                onClick={() => setMobileMenuOpen((open) => !open)}
+                className="inline-flex h-9 items-center gap-1 rounded-full border border-neutral-200 px-2.5 text-neutral-700 transition hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-900"
+              >
+                {mobileMenuOpen ? <X size={15} /> : <ChevronDown size={15} />}
+                <span className="text-[10px] uppercase tracking-wider">Sections</span>
+              </button>
+
+              {mobileMenuOpen && (
+                <div
+                  id="mobile-section-menu"
+                  className="absolute right-0 top-[calc(100%+10px)] z-[70] w-52 overflow-hidden rounded-xl border border-neutral-200 bg-white/95 p-1.5 shadow-xl shadow-black/10 backdrop-blur-xl dark:border-neutral-800 dark:bg-neutral-950/95"
+                >
+                  {mobileSections.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block rounded-lg px-3 py-2.5 text-xs text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-white"
+                    >
+                      {item.title}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
           <div className="hidden sm:block"><CommandMenu /></div>
         </div>
       </motion.nav>
