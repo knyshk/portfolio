@@ -1,3 +1,61 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-export default function GetInTouch(){return <section id="contact" className="relative z-10 mb-10 mt-8"><div className="mb-3 border-t border-[var(--pattern-fg)]"/><h2 className="py-2 font-custom text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50"><span className="link--elara">Get in touch</span></h2><div className="mb-4 border-t border-[var(--pattern-fg)]"/><p className="mb-5 inline-block border border-dashed border-neutral-300 bg-neutral-100 px-3 py-2 text-sm text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300">Open to software engineering, AI engineering and backend opportunities.</p><div className="flex flex-wrap gap-3"><Link href="mailto:kanishk.jain0510@gmail.com" className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 px-4 py-2.5 text-sm text-neutral-800 transition hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-900">Email me <ArrowUpRight size={14}/></Link><Link href="/Contact" className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 px-4 py-2.5 text-sm text-neutral-800 transition hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-900">Contact page <ArrowUpRight size={14}/></Link></div></section>}
+"use client";
+
+import { Github, Linkedin, Mail, Phone, Send } from "lucide-react";
+
+const contactLinks = [
+  { label: "kanishk.jain0510@gmail.com", href: "mailto:kanishk.jain0510@gmail.com", icon: Mail },
+  { label: "GitHub", href: "https://github.com/knyshk", icon: Github },
+  { label: "LinkedIn", href: "https://linkedin.com/in/kanishk-jain-ai", icon: Linkedin },
+];
+
+export default function GetInTouch() {
+  return (
+    <section id="contact" className="relative z-10 mb-12 mt-10 scroll-mt-24">
+      <div className="mb-3 border-t border-[var(--pattern-fg)]" />
+      <h2 className="py-2 font-custom text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50">
+        <span className="link--elara">Get in touch</span>
+      </h2>
+      <div className="mb-4 border-t border-[var(--pattern-fg)]" />
+      <p className="mb-5 max-w-2xl text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+        Have a project, opportunity or question? Send a message using the form below.
+      </p>
+
+      <div className="mb-7 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        {contactLinks.map(({ label, href, icon: Icon }) => (
+          <a key={href} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined} className="inline-flex items-center gap-2 text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white">
+            <Icon size={15} /> {label}
+          </a>
+        ))}
+      </div>
+
+      <form action="https://formsubmit.co/kanishk.jain0510@gmail.com" method="POST" className="grid max-w-2xl gap-4">
+        <input type="hidden" name="_subject" value="New portfolio enquiry" />
+        <input type="hidden" name="_template" value="table" />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-1.5 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+            Your name
+            <input name="name" type="text" required maxLength={100} autoComplete="name" placeholder="Name" className="h-11 rounded-lg border border-neutral-300 bg-transparent px-3 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-600 dark:border-neutral-700 dark:text-neutral-100 dark:focus:border-neutral-300" />
+          </label>
+          <label className="grid gap-1.5 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+            Your email
+            <input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" className="h-11 rounded-lg border border-neutral-300 bg-transparent px-3 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-600 dark:border-neutral-700 dark:text-neutral-100 dark:focus:border-neutral-300" />
+          </label>
+        </div>
+        <label className="grid gap-1.5 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+          Subject
+          <input name="subject" type="text" required maxLength={150} placeholder="What is this about?" className="h-11 rounded-lg border border-neutral-300 bg-transparent px-3 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-600 dark:border-neutral-700 dark:text-neutral-100 dark:focus:border-neutral-300" />
+        </label>
+        <label className="grid gap-1.5 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+          Message
+          <textarea name="message" required minLength={10} maxLength={5000} rows={6} placeholder="Write your message..." className="resize-y rounded-lg border border-neutral-300 bg-transparent px-3 py-3 text-sm leading-6 text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-600 dark:border-neutral-700 dark:text-neutral-100 dark:focus:border-neutral-300" />
+        </label>
+        <button type="submit" className="inline-flex h-11 w-fit items-center gap-2 rounded-lg bg-neutral-900 px-5 text-sm font-medium text-white transition hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white">
+          Send message <Send size={15} />
+        </button>
+        <p className="text-xs leading-5 text-neutral-500 dark:text-neutral-500">
+          Messages are delivered to my email. The first submission may ask me to verify the receiving address.
+        </p>
+      </form>
+    </section>
+  );
+}
