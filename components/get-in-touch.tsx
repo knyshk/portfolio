@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
 import { Github, Linkedin, Mail, Phone, Send } from "lucide-react";
 
 const contactLinks = [
@@ -10,6 +11,37 @@ const contactLinks = [
 ];
 
 export default function GetInTouch() {
+  const [formStatus, setFormStatus] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setFormStatus("Sending...");
+
+    const formData = new FormData(event.currentTarget);
+    const body = new URLSearchParams();
+
+    formData.forEach((value, key) => {
+      if (typeof value === "string") body.append(key, value);
+    });
+
+    try {
+      const response = await fetch("/__forms.html", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: body.toString(),
+      });
+
+      if (!response.ok) throw new Error("Submission failed");
+
+      setFormStatus("Message submitted successfully.");
+      event.currentTarget.reset();
+    } catch {
+      setFormStatus("Unable to send your message. Please try again.");
+    }
+  }
+
   return (
     <section id="contact" className="relative z-10 mb-12 mt-10 scroll-mt-24">
       <div className="mb-3 border-t border-[var(--pattern-fg)]" />
@@ -31,9 +63,7 @@ export default function GetInTouch() {
 
       <form
         name="portfolio-enquiry"
-        method="POST"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
+        onSubmit={handleSubmit}
         className="grid max-w-2xl gap-4"
       >
         <input type="hidden" name="form-name" value="portfolio-enquiry" />
@@ -58,11 +88,11 @@ export default function GetInTouch() {
           Message
           <textarea name="message" required minLength={10} maxLength={5000} rows={6} placeholder="Write your message..." className="resize-y rounded-lg border border-neutral-300 bg-transparent px-3 py-3 text-sm leading-6 text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-600 dark:border-neutral-700 dark:text-neutral-100 dark:focus:border-neutral-300" />
         </label>
-        <button type="submit" className="inline-flex h-11 w-fit items-center gap-2 rounded-lg bg-neutral-900 px-5 text-sm font-medium text-white transition hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white">
-          Send message <Send size={15} />
+        <button type="submit" disabled={formStatus === "Sending..."} className="inline-flex h-11 w-fit items-center gap-2 rounded-lg bg-neutral-900 px-5 text-sm font-medium text-white transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white">
+          {formStatus === "Sending..." ? "Sending..." : "Send message"} <Send size={15} />
         </button>
-        <p className="text-xs leading-5 text-neutral-500 dark:text-neutral-500">
-          Enquiries are submitted securely through the website hosting provider. Email notifications must be enabled in the site form settings.
+        <p aria-live="polite" className="text-xs leading-5 text-neutral-500 dark:text-neutral-500">
+          {formStatus || "Enquiries are submitted securely through the website hosting provider. Email notifications must be enabled in the site form settings."}
         </p>
       </form>
     </section>
