@@ -34,11 +34,11 @@ function SectionHeading({ children }: { children: ReactNode }) {
 export default function Home() {
   return (
     <div className="relative flex min-h-screen justify-center overflow-hidden font-sans">
-      <Container id="top" className="mx-auto min-h-screen px-5 pt-20 sm:px-8 md:px-14 md:pt-24 md:pb-10">
+      <Container className="mx-auto min-h-screen px-5 pt-20 sm:px-8 md:px-14 md:pt-24 md:pb-10">
         <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-full w-3 border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] bg-fixed opacity-60 dark:opacity-10 sm:w-6" />
         <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-full w-3 border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] bg-fixed opacity-60 dark:opacity-10 sm:w-6" />
 
-        <div className="relative mb-8 aspect-[59/22] overflow-hidden rounded-xl border border-neutral-200 bg-neutral-950 dark:border-neutral-800">
+        <div id="top" className="relative mb-8 aspect-[59/22] scroll-mt-24 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-950 dark:border-neutral-800">
           <Image src="/hero-banner.webp" alt="Night landscape banner" width={552} height={159} priority className="h-full w-full object-cover object-center" />
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/80 via-black/30 to-transparent px-4 pb-3 pt-10 sm:px-5">
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/70">Personal portfolio · Jaipur, India</p>
@@ -139,7 +139,7 @@ export default function Home() {
           <GithubGraph />
         </section>
 
-        <div id="contact"><GetInTouch /></div>
+        <GetInTouch />
       </Container>
     </div>
   );
