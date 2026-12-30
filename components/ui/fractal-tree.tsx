@@ -38,12 +38,12 @@ export default function FractalTree() {
         const r180 = Math.PI;
         const r90 = Math.PI / 2;
         const r15 = Math.PI / 12;
-        const color = theme === 'dark' ? 'rgba(212, 212, 216, 0.24)' : 'rgba(64, 64, 64, 0.16)';
+        const color = theme === 'dark' ? 'rgba(212, 212, 216, 0.14)' : 'rgba(64, 64, 64, 0.10)';
 
         const { random } = Math;
         const MIN_BRANCH = 30;
-        const len = 5;
-        const MAX_PENDING_BRANCHES = 420;
+        const len = 6.5;
+        const MAX_PENDING_BRANCHES = 680;
         const RESET_AFTER_MS = 22000;
 
         let steps: (() => void)[] = [];
@@ -74,10 +74,10 @@ export default function FractalTree() {
             if (nx < -100 || nx > size.width + 100 || ny < -100 || ny > size.height + 100)
                 return;
 
-            const rate = counter.value <= MIN_BRANCH ? 0.8 : 0.5;
+            const rate = counter.value <= MIN_BRANCH ? 0.72 : 0.42;
 
             // left branch
-            if (random() < rate * 0.62 && steps.length < MAX_PENDING_BRANCHES)
+            if (random() < rate * 0.58 && steps.length < MAX_PENDING_BRANCHES)
                 steps.push(() => step(nx, ny, rad1, counter));
 
             // right branch
