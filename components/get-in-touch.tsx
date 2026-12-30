@@ -4,6 +4,7 @@ import { Github, Linkedin, Mail, Phone, Send } from "lucide-react";
 
 const contactLinks = [
   { label: "kanishk.jain0510@gmail.com", href: "mailto:kanishk.jain0510@gmail.com", icon: Mail },
+  { label: "+91 7877807017", href: "tel:+917877807017", icon: Phone },
   { label: "GitHub", href: "https://github.com/knyshk", icon: Github },
   { label: "LinkedIn", href: "https://linkedin.com/in/kanishk-jain-ai", icon: Linkedin },
 ];
@@ -28,9 +29,17 @@ export default function GetInTouch() {
         ))}
       </div>
 
-      <form action="https://formsubmit.co/kanishk.jain0510@gmail.com" method="POST" className="grid max-w-2xl gap-4">
-        <input type="hidden" name="_subject" value="New portfolio enquiry" />
-        <input type="hidden" name="_template" value="table" />
+      <form
+        name="portfolio-enquiry"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        className="grid max-w-2xl gap-4"
+      >
+        <input type="hidden" name="form-name" value="portfolio-enquiry" />
+        <div className="hidden">
+          <label>Leave this field empty: <input name="bot-field" /></label>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="grid gap-1.5 text-xs font-medium text-neutral-600 dark:text-neutral-400">
             Your name
@@ -53,7 +62,7 @@ export default function GetInTouch() {
           Send message <Send size={15} />
         </button>
         <p className="text-xs leading-5 text-neutral-500 dark:text-neutral-500">
-          Messages are delivered to my email. The first submission may ask me to verify the receiving address.
+          Enquiries are submitted securely through the website hosting provider. Email notifications must be enabled in the site form settings.
         </p>
       </form>
     </section>
