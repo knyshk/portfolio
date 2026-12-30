@@ -42,7 +42,9 @@ export default function FractalTree() {
 
         const { random } = Math;
         const MIN_BRANCH = 30;
-        const len = 5;\n        const MAX_PENDING_BRANCHES = 420;\n        const RESET_AFTER_MS = 22000;
+        const len = 5;
+        const MAX_PENDING_BRANCHES = 420;
+        const RESET_AFTER_MS = 22000;
 
         let steps: (() => void)[] = [];
         let prevSteps: (() => void)[] = [];
