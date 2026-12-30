@@ -76,10 +76,9 @@ const Navbar = () => {
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-section-menu"
                 onClick={() => setMobileMenuOpen((open) => !open)}
-                className="inline-flex h-9 items-center gap-1 rounded-full border border-neutral-200 px-2.5 text-neutral-700 transition hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-900"
+                className="inline-flex h-9 w-8 items-center justify-center border-0 bg-transparent p-0 text-neutral-700 transition hover:text-neutral-950 dark:text-neutral-200 dark:hover:text-white"
               >
                 {mobileMenuOpen ? <X size={15} /> : <ChevronDown size={15} />}
-                <span className="text-[10px] uppercase tracking-wider">Sections</span>
               </button>
 
               {mobileMenuOpen && (
