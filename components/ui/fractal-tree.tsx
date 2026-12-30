@@ -75,15 +75,16 @@ export default function FractalTree() {
             const rate = counter.value <= MIN_BRANCH ? 0.8 : 0.5;
 
             // left branch
-            if (random() < rate)
+            if (random() < rate * 0.62 && steps.length < MAX_PENDING_BRANCHES)
                 steps.push(() => step(nx, ny, rad1, counter));
 
             // right branch
-            if (random() < rate)
+            if (random() < rate * 0.62 && steps.length < MAX_PENDING_BRANCHES)
                 steps.push(() => step(nx, ny, rad2, counter));
         };
 
         let lastTime = performance.now();
+        let cycleStartedAt = performance.now();
         const interval = 1000 / 40; // 50fps
 
         const randomMiddle = () => random() * 0.6 + 0.2;
@@ -104,6 +105,22 @@ export default function FractalTree() {
         };
 
         const frame = () => {
+            if (performance.now() - cycleStartedAt > RESET_AFTER_MS) {
+                ctx.clearRect(0, 0, size.width, size.height);
+                prevSteps = [];
+                steps = [];
+                cycleStartedAt = performance.now();
+                if (size.width < 500) {
+                    steps.push(() => step(randomMiddle() * size.width, -5, r90));
+                    steps.push(() => step(randomMiddle() * size.width, size.height + 5, -r90));
+                } else {
+                    steps.push(() => step(randomMiddle() * size.width, -5, r90));
+                    steps.push(() => step(randomMiddle() * size.width, size.height + 5, -r90));
+                    steps.push(() => step(-5, randomMiddle() * size.height, 0));
+                    steps.push(() => step(size.width + 5, randomMiddle() * size.height, r180));
+                }
+            }
+
             if (performance.now() - lastTime < interval) {
                 animationId = requestAnimationFrame(frame);
                 return;
@@ -136,6 +153,7 @@ export default function FractalTree() {
             ctx.strokeStyle = color;
             prevSteps = [];
             steps = [];
+            cycleStartedAt = performance.now();
 
             // Initial roots
             if (size.width < 500) {
